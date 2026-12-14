@@ -38,7 +38,7 @@
     nav { display: flex; align-items: center; gap: 25px; font-size: .88rem; color: #4f5960; }
     nav a:hover { color: var(--wine); }
     .cart-button, .primary-button, .add-button { border: 0; cursor: pointer; border-radius: 999px; transition: .2s ease; }
-    .cart-button { background: var(--wine); color: white; padding: 11px 17px; white-space: nowrap; }
+    .cart-button { background: var(--wine); color: white; padding: 10px 15px; white-space: nowrap; font-size: .86rem; }
     .cart-button:hover, .primary-button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .hero { max-width: 1180px; margin: 30px auto 0; padding: 28px 24px 58px; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 44px; }
     .eyebrow { color: var(--rose); font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -118,10 +118,17 @@
     .toast { position: fixed; z-index: 70; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 999px; padding: 12px 20px; transition: .25s; box-shadow: var(--shadow); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     @media (max-width: 760px) {
-      .nav-wrap { flex-wrap: wrap; padding: 10px 16px; }
-      nav { order: 3; width: 100%; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: .82rem; }
-      .brand img { width: 48px; height: 48px; }
-      .brand-name { font-size: 1rem; }
+      .announcement { display: none; }
+      header { position: sticky; top: 0; }
+      .nav-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 8px 14px 9px; }
+      .brand { gap: 8px; }
+      .brand img { width: 40px; height: 40px; }
+      .brand-name { font-size: .91rem; letter-spacing: .06em; }
+      .brand-tag { font-size: .52rem; letter-spacing: .11em; }
+      .cart-button { padding: 8px 11px; font-size: .76rem; border: 1px solid var(--gold); background: transparent; color: var(--wine); box-shadow: none; }
+      .cart-button:hover { background: #f4e6e7; transform: none; }
+      nav { grid-column: 1 / -1; order: 0; width: 100%; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; overflow-x: auto; white-space: nowrap; padding: 3px 1px 1px; font-size: .76rem; }
+      nav a { flex: 0 0 auto; padding: 3px 2px; }
       .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 26px; }
       .hero-visual { min-height: 330px; }
       .hero-visual img { min-height: 155px; }
@@ -132,6 +139,8 @@
       .hero-visual img { min-height: 130px; border-radius: 16px; }
       .gallery-main { height: 270px; }
       .section { padding: 52px 16px; }
+      .nav-wrap { padding-left: 11px; padding-right: 11px; }
+      nav { font-size: .72rem; }
     }
   </style>
 </head>
@@ -149,7 +158,7 @@
         <a href="#presentacion">Nosotros</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <button class="cart-button" type="button" onclick="openCart()">Mi pedido (<span id="cart-count">0</span>)</button>
+      <button class="cart-button" type="button" onclick="openCart()"><span aria-hidden="true">♡</span> Pedido <span class="cart-count">(<span id="cart-count">0</span>)</span></button>
     </div>
   </header>
 
@@ -269,15 +278,15 @@
       container.innerHTML = visible.map(p => {
         const sold = p.status === "agotado";
         const dots = p.photos.map((_, i) =>
-          `<button class="gallery-dot ${i === 0 ? "active" : ""}" aria-label="Ver foto ${i + 1}" onclick="showPhoto('${p.id}', ${i})"></button>`
+          `<button class="gallery-dot ${i === 0 ? "active" : ""}" aria-label="Ver foto ${i + 1}" onclick="event.stopPropagation(); showPhoto('${p.id}', ${i})"></button>`
         ).join("");
         return `
           <article class="product-card">
             <div class="gallery" data-gallery="${p.id}">
               <img class="gallery-main" id="photo-${p.id}" src="${p.photos[0]}" alt="${p.name} - ${p.brand}" onclick="openLightbox('${p.id}')">
               ${p.photos.length > 1 ? `
-                <button class="gallery-arrow prev" type="button" aria-label="Foto anterior" onclick="nextPhoto('${p.id}', -1)">‹</button>
-                <button class="gallery-arrow next" type="button" aria-label="Foto siguiente" onclick="openLightbox('${p.id}')">›</button>
+                <button class="gallery-arrow prev" type="button" aria-label="Foto anterior" onclick="event.stopPropagation(); nextPhoto('${p.id}', -1)">‹</button>
+                <button class="gallery-arrow next" type="button" aria-label="Foto siguiente" onclick="event.stopPropagation(); nextPhoto('${p.id}', 1)">›</button>
                 <div class="gallery-dots" id="dots-${p.id}">${dots}</div>` : ""}
             </div>
             <div class="product-info">
