@@ -1,635 +1,372 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ambos SUSU</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe7">
+  <title>AMBOS SUSU | Elegancia bajo la bata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --rosa:#f7d9e3;
-      --rosa2:#fdecef;
-      --dorado:#c9a24d;
-      --gris:#333;
+    :root {
+      --ivory: #f5efe7;
+      --pink: #ebcbd2;
+      --rose: #b98289;
+      --gold: #d6b66c;
+      --taupe: #a99b8b;
+      --ink: #283b4a;
+      --muted: #6f6a66;
+      --white: #fff;
+      --wine: #741d3c;
+      --shadow: 0 14px 40px rgba(55, 39, 43, .09);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
     }
-
-    *{box-sizing:border-box;
-      font-family:'Poppins', sans-serif;}
-
-    body{margin:0;background:var(--rosa2);color:var(--gris);}    
-
-    header{background:#fff;text-align:center;padding:20px;border-bottom:3px solid var(--rosa);}    
-    header img{max-width:250px;}
-
-    nav{background:var(--rosa);padding:10px;text-align:center;}
-    nav a, nav button{margin:0 10px;font-weight:bold;border:none;background:none;cursor:pointer;}
-
-    section{max-width:1100px;margin:auto;padding:30px 20px;}
-
-    .productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
-
-    .card{background:#fff;border-radius:15px;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,.1);text-align:center;}
-    .card img{width:100%;height:260px;object-fit:cover;border-radius:10px;}
-
-    .precio{color:var(--dorado);font-weight:bold;font-size:18px;}
-
-    .btn{background:linear-gradient(135deg,var(--rosa),var(--rosa2));border:none;padding:10px 18px;border-radius:25px;font-weight:bold;cursor:pointer;color:#444;box-shadow:0 4px 8px rgba(0,0,0,.12);transition:all .3s ease;}
-    .btn:hover{background:linear-gradient(135deg,var(--dorado),var(--rosa));color:#fff;transform:translateY(-2px);}
-
-    footer{background:#fff;text-align:center;padding:15px;border-top:3px solid var(--rosa);}    
-
-    /* BOTÓN VOLVER ARRIBA */
-    #btnTop{
-      position:fixed;
-      left:20px;
-      bottom:30px;
-      width:50px;
-      height:50px;
-      border-radius:50%;
-      border:none;
-      background:linear-gradient(135deg,var(--rosa),var(--rosa2));
-      color:#555;
-      font-size:26px;
-      cursor:pointer;
-      box-shadow:0 6px 12px rgba(0,0,0,0.18);
-      z-index:999;
-      transition:all .3s ease;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--ivory); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement { background: var(--wine); color: white; text-align: center; padding: 9px 16px; font-size: .78rem; letter-spacing: .08em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(245,239,231,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(169,155,139,.28); }
+    .nav-wrap { max-width: 1180px; margin: auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 58px; height: 58px; object-fit: contain; border-radius: 50%; background: white; }
+    .brand-name { font-family: var(--serif); font-size: 1.18rem; letter-spacing: .08em; white-space: nowrap; }
+    .brand-tag { display: block; color: var(--rose); font-size: .63rem; letter-spacing: .16em; margin-top: 3px; }
+    nav { display: flex; align-items: center; gap: 25px; font-size: .88rem; color: #4f5960; }
+    nav a:hover { color: var(--wine); }
+    .cart-button, .primary-button, .add-button { border: 0; cursor: pointer; border-radius: 999px; transition: .2s ease; }
+    .cart-button { background: var(--wine); color: white; padding: 11px 17px; white-space: nowrap; }
+    .cart-button:hover, .primary-button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .hero { max-width: 1180px; margin: 30px auto 0; padding: 28px 24px 58px; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 44px; }
+    .eyebrow { color: var(--rose); font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+    h1 { font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.05; margin: 16px 0; color: var(--ink); }
+    h1 em { color: var(--wine); font-style: normal; }
+    .hero-copy { color: var(--muted); max-width: 470px; line-height: 1.8; font-size: 1rem; }
+    .primary-button { display: inline-block; margin-top: 20px; padding: 14px 24px; color: white; background: var(--wine); font-weight: 600; }
+    .hero-visual { min-height: 410px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 13px; position: relative; }
+    .hero-visual img { width: 100%; height: 100%; min-height: 190px; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); background: white; }
+    .hero-visual img:first-child { grid-row: span 2; }
+    .hero-note { position: absolute; right: 14px; bottom: 14px; background: rgba(255,255,255,.93); border: 1px solid var(--gold); border-radius: 18px; padding: 12px 16px; font-family: var(--serif); color: var(--wine); }
+    .intro-band { background: white; border-top: 1px solid #eaded4; border-bottom: 1px solid #eaded4; padding: 48px 24px; text-align: center; }
+    .intro-band .inner { max-width: 760px; margin: auto; }
+    .intro-band h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 10px 0 14px; }
+    .intro-band p { color: var(--muted); line-height: 1.85; margin: 0; }
+    .section { max-width: 1180px; margin: auto; padding: 70px 24px; }
+    .section-heading { text-align: center; margin-bottom: 30px; }
+    .section-heading h2 { font-size: clamp(2rem, 3vw, 2.8rem); margin: 8px 0; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 32px; }
+    .filter { border: 1px solid #d9c9bc; background: transparent; color: var(--ink); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+    .filter.active, .filter:hover { background: var(--wine); color: white; border-color: var(--wine); }
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .product-card { background: white; border: 1px solid rgba(169,155,139,.22); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(55,39,43,.05); transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .gallery { position: relative; background: #f7f1ec; }
+    .gallery-main { display: block; width: 100%; height: 330px; object-fit: contain; padding: 10px; cursor: zoom-in; }
+    .gallery-arrow { position: absolute; top: 48%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--wine); cursor: pointer; font-size: 1.15rem; box-shadow: 0 3px 12px #0001; }
+    .gallery-arrow.prev { left: 10px; } .gallery-arrow.next { right: 10px; }
+    .gallery-dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+    .gallery-dot { width: 7px; height: 7px; border: 0; padding: 0; border-radius: 50%; background: #c7b8ad; cursor: pointer; }
+    .gallery-dot.active { background: var(--wine); width: 19px; border-radius: 9px; }
+    .product-info { padding: 20px; }
+    .product-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .product-brand { color: var(--rose); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .status { border-radius: 999px; padding: 6px 10px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+    .status.available { background: #e7f1e8; color: #3e7049; }
+    .status.sold { background: #f5e5e8; color: #8a3048; }
+    .product-info h3 { font-size: 1.45rem; margin: 12px 0 8px; }
+    .details { color: var(--muted); font-size: .88rem; margin: 0 0 15px; }
+    .price { font-family: var(--serif); color: var(--wine); font-size: 1.65rem; margin: 0 0 16px; }
+    .add-button { width: 100%; padding: 12px 16px; background: var(--wine); color: white; font-weight: 600; }
+    .add-button:hover:not(:disabled) { background: #8a2a4b; }
+    .add-button:disabled { background: #c9c1bd; cursor: not-allowed; }
+    .empty-state { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 36px; background: white; border-radius: 20px; }
+    .about { background: #efe2df; }
+    .about .inner { max-width: 850px; margin: auto; text-align: center; }
+    .about h2 { font-size: 2.4rem; margin: 10px 0; }
+    .about p { line-height: 1.9; color: #665c59; }
+    .contact { background: var(--ink); color: white; text-align: center; padding: 58px 24px; }
+    .contact h2 { font-size: 2.3rem; margin: 8px 0 12px; }
+    .contact p { color: #e4dfe0; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .contact-links a { border: 1px solid var(--gold); border-radius: 999px; padding: 11px 18px; }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: .8rem; background: var(--ivory); }
+    .modal { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(22,25,28,.52); padding: 20px; overflow-y: auto; }
+    .modal.open { display: grid; place-items: center; }
+    .modal-content { width: min(100%, 480px); background: white; border-radius: 22px; padding: 24px; box-shadow: var(--shadow); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-head h2 { margin: 0; font-size: 1.8rem; }
+    .close { border: 0; background: #f4ece8; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+    .cart-list { margin: 18px 0; }
+    .cart-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee5df; font-size: .9rem; }
+    .cart-row button { border: 0; background: none; color: var(--wine); cursor: pointer; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 700; padding: 12px 0 18px; }
+    .cart-help { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+    .whatsapp-button { display: block; width: 100%; text-align: center; border: 0; background: #267b4c; color: white; border-radius: 999px; padding: 14px; font-weight: 700; cursor: pointer; }
+    .toast { position: fixed; z-index: 70; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: white; border-radius: 999px; padding: 12px 20px; transition: .25s; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .nav-wrap { flex-wrap: wrap; padding: 10px 16px; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 16px; flex-wrap: wrap; font-size: .82rem; }
+      .brand img { width: 48px; height: 48px; }
+      .brand-name { font-size: 1rem; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding-top: 26px; }
+      .hero-visual { min-height: 330px; }
+      .hero-visual img { min-height: 155px; }
+      .gallery-main { height: 300px; }
     }
-
-    #btnTop:hover{
-      background:linear-gradient(135deg,var(--dorado),var(--rosa));
-      color:#fff;
-      transform:translateY(-4px);
+    @media (max-width: 420px) {
+      .hero-visual { min-height: 270px; gap: 8px; }
+      .hero-visual img { min-height: 130px; border-radius: 16px; }
+      .gallery-main { height: 270px; }
+      .section { padding: 52px 16px; }
     }
-
-    /* MODAL CARRITO */
-    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:1000;}
-    .modal-content{background:#fff;max-width:380px;margin:10% auto;padding:20px;border-radius:15px;}
-    .close{float:right;cursor:pointer;font-weight:bold;}
-
-    .item{display:flex;justify-content:space-between;align-items:center;margin:6px 0;}
-    .total{font-weight:bold;margin-top:10px;}
-
-    .btn-agregar.activo{background:var(--dorado);color:white;transform:scale(1.05);}    
-    .shake{animation:shake .6s;}
-    @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
-
-    .producto-oculto{display:none;}
-
-    .btn-toggle{background:none;border:none;color:#7a6a6a;font-weight:600;margin:20px auto;cursor:pointer;display:flex;align-items:center;gap:6px;}
-    .btn-toggle .flecha{font-size:18px;color:var(--dorado);} 
-
-
-    @media (max-width: 600px) {
-
-  nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  nav a, nav button {
-    width: 100%;
-  }
-
-  .card img {
-    height: 220px;
-  }
-
-  .modal-content {
-    width: 90%;
-  }
-}
-
-/* ===== SECCIÓN INICIO ===== */
-#inicio{
-  text-align:center;
-  background:linear-gradient(180deg,#fff,var(--rosa2));
-  border-radius:25px;
-  padding:50px 30px;
-  margin-top:20px;
-}
-
-#inicio h3{
-  font-size:34px;
-  font-weight:700;
-  margin-bottom:10px;
-}
-
-#inicio .script{
-  font-family:'Dancing Script', cursive;
-  font-size:40px;
-  color:#d89aa9;
-  display:block;
-  margin:10px 0;
-}
-
-#inicio p{
-  font-size:16px;
-  line-height:1.7;
-  max-width:750px;
-  margin:20px auto 0;
-  color:#555;
-}
-/* ===== TÍTULOS DE SECCIONES ===== */
-.titulo-seccion{
-  text-align:center;
-  margin-bottom:35px;
-}
-
-.titulo-seccion h3{
-  font-size:32px;
-  font-weight:700;
-  margin:0;
-}
-
-.titulo-seccion .script{
-  font-family:'Dancing Script', cursive;
-  font-size:36px;
-  color:#d89aa9;
-  display:block;
-  margin-top:6px;
-}
-/* ===== CONTADOR CARRITO ===== */
-.carrito-btn{
-  position:relative;
-}
-
-#contador-carrito{
-  position:absolute;
-  top:-8px;
-  right:-8px;
-  background:#ff6f91;
-  color:white;
-  font-size:13px;
-  font-weight:700;
-  padding:4px 7px;
-  border-radius:50%;
-  min-width:22px;
-  text-align:center;
-  box-shadow:0 3px 6px rgba(0,0,0,0.2);
-}
-
-    /* ===== TOAST PRODUCTO AGREGADO ===== */
-.toast{
-  position:fixed;
-  bottom:25px;
-  right:25px;
-  background:#ffffff;
-  color:#555;
-  padding:14px 22px;
-  border-radius:20px;
-  font-weight:600;
-  box-shadow:0 6px 14px rgba(0,0,0,0.15);
-  opacity:0;
-  transform:translateY(20px);
-  transition:all .4s ease;
-  z-index:2000;
-  border-left:5px solid var(--dorado);
-}
-
-.toast.mostrar{
-  opacity:1;
-  transform:translateY(0);
-}
-
-    /* ===== SECCIÓN CONTACTO ===== */
-#contacto{
-  text-align:center;
-  background:linear-gradient(180deg,#fff,var(--rosa2));
-  border-radius:25px;
-  padding:45px 25px;
-  margin-top:40px;
-}
-
-#contacto h3{
-  font-size:30px;
-  font-weight:700;
-  margin-bottom:25px;
-}
-
-/* Contenedor de links */
-.contacto-links{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-  align-items:center;
-}
-
-/* Links animados */
-.contacto-link{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:17px;
-  font-weight:600;
-  color:#555;
-  text-decoration:none;
-  background:#fff;
-  padding:14px 22px;
-  border-radius:18px;
-  box-shadow:0 4px 10px rgba(0,0,0,0.1);
-  transition:all .3s ease;
-}
-
-/* Hover / toque */
-.contacto-link:hover{
-  color:#fff;
-  background:linear-gradient(135deg,var(--dorado),var(--rosa));
-  transform:scale(1.07);
-}
-
-/* Animación tipo botón agregar */
-.contacto-link:active{
-  transform:scale(0.95);
-}
-/* ===== AJUSTES MOBILE PRO ===== */
-@media (max-width: 600px){
-
-  /* NAV */
-  nav{
-    padding:15px 10px;
-  }
-
-  nav a{
-    font-size:16px;
-    padding:8px 0;
-  }
-
-  /* BOTÓN CARRITO */
-  .carrito-btn{
-    width:100%;
-    justify-content:center;
-    font-size:16px;
-    padding:14px;
-    position:relative;
-  }
-
-  /* CONTADOR CARRITO */
-  #contador-carrito{
-    top:6px;
-    right:20px;
-    font-size:12px;
-    min-width:20px;
-    padding:3px 6px;
-  }
-
-  /* MODAL CARRITO */
-  .modal-content{
-    width:92%;
-    max-height:85vh;
-    overflow-y:auto;
-    margin:8% auto;
-  }
-
-  .item{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:6px;
-  }
-
-  .item button{
-    align-self:flex-end;
-  }
-
-  /* TOAST */
-  .toast{
-    right:50%;
-    transform:translateX(50%) translateY(20px);
-    width:90%;
-    text-align:center;
-  }
-
-  .toast.mostrar{
-    transform:translateX(50%) translateY(0);
-  }
-
-  /* SECCIONES */
-  section{
-    padding:25px 15px;
-  }
-
-  /* TÍTULOS */
-  #inicio h3{
-    font-size:26px;
-  }
-
-  #inicio .script{
-    font-size:32px;
-  }
-
-  .titulo-seccion h3{
-    font-size:26px;
-  }
-
-  .titulo-seccion .script{
-    font-size:30px;
-  }
-}
-
   </style>
 </head>
 <body>
-
-<header>
-  <img src="logo.jpeg" alt="Ambos SUSU">
- </header>
-
-<nav>
-  <a href="#inicio">Inicio</a>
-  <a href="#mujeres">Mujeres</a>
-  <a href="#hombres">Hombres</a>
-  <a href="#contacto">Contacto</a>
-  <button class="btn carrito-btn" onclick="verCarrito()">
-  🛒 Ver carrito
-  <span id="contador-carrito">0</span>
-</button>
-
-</nav>
-
-<section id="inicio">
-  <h3>
-    Ambos importados
-    <span class="script">que acompañan tu día</span>
-  </h3>
-
-  <p>
-    En <strong>Ambos SUSU</strong>, seleccionamos cuidadosamente los mejores ambos de 
-    <strong>Estados Unidos</strong> para ofrecerte una experiencia superior.
-    <br><br>
-    No solo vendemos uniformes; entregamos la <strong>herramienta de trabajo</strong> más cómoda
-    que hayas usado jamás.
-    <br><br>
-    Tecnología de tela elastizada para moverte con libertad y mantener siempre
-    un ajuste impecable y profesional.
-  </p>
-</section>
-
-
-<section id="mujeres">
- <div class="titulo-seccion">
-  <h3>
-    Ambos para
-    <span class="script">Mujer</span>
-  </h3>
-</div>
-
-  <div class="productos" id="productos-mujer">
-    <div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
+  <div class="announcement">UNIFORMES MÉDICOS IMPORTADOS · ESTILO Y COMODIDAD</div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="AMBOS SUSU, inicio">
+        <img src="logo.jpeg" alt="Logo AMBOS SUSU">
+        <span><span class="brand-name">AMBOS SUSU</span><span class="brand-tag">ELEGANCIA BAJO LA BATA</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="cart-button" type="button" onclick="openCart()">Mi pedido (<span id="cart-count">0</span>)</button>
     </div>
-    
-   <div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
-  
-    <div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
-    
-   <div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
-    
-<div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
-    
-<div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
-    
-<div class="card">
-      <img src="logo.jpeg" alt="Scrub Rosa">
-      <h4>Scrub Rosa</h4>
-      <p>Tela: Antifluido</p>
-      <p class="precio">$60.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Rosa',65000,'Mujer',this)">Agregar</button>
-    </div>
+  </header>
 
-  </div>
-  <button class="btn-toggle" onclick="toggleProductos('productos-mujer', this)" data-visible="false">
-    <span class="flecha">▾</span> Ver más productos
-  </button>
-</section>
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <span class="eyebrow">Tu estilo también trabaja contigo</span>
+        <h1>Elegancia<br><em>bajo la bata.</em></h1>
+        <p class="hero-copy">Descubrí uniformes médicos importados, con diferentes marcas, diseños y detalles pensados para acompañarte en tu día a día.</p>
+        <a class="primary-button" href="#catalogo">Explorar colección</a>
+      </div>
+      <div class="hero-visual" aria-label="Detalles de la colección">
+        <img src="rojo1.jpeg" alt="Ambo bordó, vista de conjunto">
+        <img src="rojo2.jpeg" alt="Detalle del pantalón del ambo bordó">
+        <img src="rojo3.jpeg" alt="Detalle de la blusa del ambo bordó">
+        <div class="hero-note">Comodidad con personalidad</div>
+      </div>
+    </section>
 
-<section id="hombres">
-  <div class="titulo-seccion">
-  <h3>
-    Ambos para
-    <span class="script">Hombre</span>
-  </h3>
-</div>
+    <section class="intro-band">
+      <div class="inner">
+        <span class="eyebrow">Bienvenidos a AMBOS SUSU</span>
+        <h2>Uniformes que reflejan tu estilo</h2>
+        <p>En AMBOS SUSU creemos que un uniforme también puede reflejar tu estilo y personalidad. Descubrí una selección de uniformes médicos importados desde Estados Unidos, con diferentes marcas, diseños y detalles pensados para acompañarte en tu día a día. Comodidad, estilo y personalidad en cada prenda.</p>
+      </div>
+    </section>
 
-  <div class="productos" id="productos-hombre">
-    <div class="card">
-      <img src="hombre1.jpg" alt="Scrub Azul">
-      <h4>Scrub Azul</h4>
-      <p>Tela: Algodón</p>
-      <p class="precio">$55.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Azul',55000,'Hombre',this)">Agregar</button>
-    </div>
-     <div class="card">
-      <img src="hombre1.jpg" alt="Scrub Azul">
-      <h4>Scrub Azul</h4>
-      <p>Tela: Algodón</p>
-      <p class="precio">$55.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Azul',55000,'Hombre',this)">Agregar</button>
-    </div>
-    <div class="card">
-      <img src="hombre1.jpg" alt="Scrub Azul">
-      <h4>Scrub Azul</h4>
-      <p>Tela: Algodón</p>
-      <p class="precio">$55.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Azul',55000,'Hombre',this)">Agregar</button>
-    </div>
-     <div class="card">
-      <img src="hombre1.jpg" alt="Scrub Azul">
-      <h4>Scrub Azul</h4>
-      <p>Tela: Algodón</p>
-      <p class="precio">$55.000</p>
-     <button class="btn btn-agregar" onclick="agregar('Scrub Azul',55000,'Hombre',this)">Agregar</button>
+    <section class="section" id="catalogo">
+      <div class="section-heading">
+        <span class="eyebrow">Encontrá tu próximo uniforme</span>
+        <h2>Nuestra colección</h2>
+        <p>Explorá los modelos y consultá los que te gusten.</p>
+      </div>
+      <div class="filters" aria-label="Filtrar catálogo">
+        <button class="filter active" type="button" data-filter="todos">Ver todos</button>
+        <button class="filter" type="button" data-filter="mujer">Mujer</button>
+        <button class="filter" type="button" data-filter="hombre">Hombre</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div class="inner">
+        <span class="eyebrow">Nuestra esencia</span>
+        <h2>Elegancia bajo la bata</h2>
+        <p>Seleccionamos modelos de distintas marcas para que encuentres un uniforme que combine comodidad, funcionalidad y personalidad. Cada prenda tiene sus propios detalles: conocelos en las fotografías y consultá su disponibilidad desde tu pedido.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <span class="eyebrow" style="color:var(--gold)">Estamos para ayudarte</span>
+      <h2>¿Tenés alguna consulta?</h2>
+      <p>Escribinos y te ayudamos con tu elección.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/5491158825695" target="_blank" rel="noopener">WhatsApp · +54 9 11 5882-5695</a>
+        <a href="https://www.instagram.com/ambos_susu" target="_blank" rel="noopener">Instagram · @ambos_susu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 AMBOS SUSU · Elegancia bajo la bata</footer>
+
+  <div class="modal" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" onclick="if(event.target===this) closeCart()">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="cart-title">Tu pedido</h2>
+        <button class="close" type="button" aria-label="Cerrar" onclick="closeCart()">×</button>
+      </div>
+      <div class="cart-list" id="cart-list"></div>
+      <div class="cart-total"><span>Total estimado</span><span id="cart-total">$0</span></div>
+      <p class="cart-help">Tu pedido es una consulta de disponibilidad, no una compra confirmada. Verificaremos que los modelos y talles sigan disponibles por WhatsApp.</p>
+      <button class="whatsapp-button" type="button" onclick="sendWhatsApp()">Consultar disponibilidad por WhatsApp</button>
     </div>
   </div>
-  <button class="btn-toggle" onclick="toggleProductos('productos-hombre', this)" data-visible="false">
-    <span class="flecha">▾</span> Ver más productos
-  </button>
-</section>
+  <div class="toast" id="toast">Producto agregado a tu pedido</div>
 
-<section id="contacto">
-  <h3><p>  Contactos</p></h3>
-  <h4><p>  <span class="script">estamos para ayudarte</span></p></h4>
-  
+  <script>
+    /*
+      CATÁLOGO: para agregar productos, copiá un bloque dentro de esta lista.
+      Estado: "disponible" o "agotado".
+      Categoría: "mujer" u "hombre".
+      Fotos: escribí los nombres exactos de los archivos que subas a GitHub.
+    */
+    const products = [
+      {
+        id: "ambo-gt-bordo",
+        name: "Ambo bordó",
+        brand: "GT Performance",
+        size: "L",
+        price: 65000,
+        category: "mujer",
+        status: "disponible",
+        photos: ["rojo1.jpeg", "rojo2.jpeg", "rojo3.jpeg"]
+      }
+    ];
 
-  <div class="contacto-links">
-    <a href="https://wa.me/5491158825695" target="_blank" class="contacto-link">
-      📲 WhatsApp: +54 9 11 5882-5695
-    </a>
+    const cart = [];
+    let activeFilter = "todos";
 
-    <a href="https://www.instagram.com/ambos_susu" target="_blank" class="contacto-link">
-      📸 Instagram: @ambos_susu
-    </a>
-  </div>
-</section>
+    const money = value => new Intl.NumberFormat("es-AR", {
+      style: "currency", currency: "ARS", maximumFractionDigits: 0
+    }).format(value);
 
+    function renderProducts() {
+      const container = document.getElementById("products");
+      const visible = products.filter(p =>
+        activeFilter === "todos" || p.category === activeFilter
+      );
 
-<footer>© 2026 Ambos SUSU</footer>
+      if (!visible.length) {
+        container.innerHTML = '<div class="empty-state">Próximamente vas a encontrar nuevos modelos en esta colección.</div>';
+        return;
+      }
 
-<!-- BOTÓN VOLVER ARRIBA -->
-<button id="btnTop" title="Volver arriba" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆</button>
+      container.innerHTML = visible.map(p => {
+        const sold = p.status === "agotado";
+        const dots = p.photos.map((_, i) =>
+          `<button class="gallery-dot ${i === 0 ? "active" : ""}" aria-label="Ver foto ${i + 1}" onclick="showPhoto('${p.id}', ${i})"></button>`
+        ).join("");
+        return `
+          <article class="product-card">
+            <div class="gallery" data-gallery="${p.id}">
+              <img class="gallery-main" id="photo-${p.id}" src="${p.photos[0]}" alt="${p.name} - ${p.brand}" onclick="nextPhoto('${p.id}', 1)">
+              ${p.photos.length > 1 ? `
+                <button class="gallery-arrow prev" type="button" aria-label="Foto anterior" onclick="nextPhoto('${p.id}', -1)">‹</button>
+                <button class="gallery-arrow next" type="button" aria-label="Foto siguiente" onclick="nextPhoto('${p.id}', 1)">›</button>
+                <div class="gallery-dots" id="dots-${p.id}">${dots}</div>` : ""}
+            </div>
+            <div class="product-info">
+              <div class="product-topline">
+                <span class="product-brand">${p.brand}</span>
+                <span class="status ${sold ? "sold" : "available"}">${sold ? "AGOTADO" : "DISPONIBLE"}</span>
+              </div>
+              <h3>${p.name}</h3>
+              <p class="details">Talle ${p.size}</p>
+              <p class="price">${money(p.price)}</p>
+              <button class="add-button" type="button" ${sold ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                ${sold ? "Producto agotado" : "Agregar a mi pedido"}
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+    }
 
-<!-- CARRITO -->
-<div id="modal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="cerrarCarrito()">✖</span>
-    <h3>Tu carrito</h3>
-    <div id="lista"></div>
-    <p class="total">Total: $<span id="total">0</span></p>
-    <hr>
-    <p><strong>Pago:</strong> Transferencia</p>
-    <p style="font-size:14px;color:#666;">
-Titular: Suany Katherine Gaibor Anrango 
-</p>
-      <p style="font-size:14px;color:#666;">
-CBU: 4530000800017918696308
-</p>
-   <p style="font-size:14px;color:#666;">
-CUIL: 20962062742
-</p>
-    <p style="font-size:14px;color:#666;">
-NARANJA X
-</p>
-    <p><strong>Alias:</strong> AMBOS.SUSU</p>
-    <p style="font-size:14px;color:#666;">Al finalizar, envíanos el comprobante por WhatsApp.</p>
-    <button class="btn" onclick="enviarWhatsApp()">Finalizar pedido por WhatsApp</button>
-  </div>
-</div>
+    const photoIndexes = {};
+    function showPhoto(id, index) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      photoIndexes[id] = index;
+      const img = document.getElementById(`photo-${id}`);
+      if (img) img.src = p.photos[index];
+      const dots = document.querySelectorAll(`#dots-${id} .gallery-dot`);
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+    function nextPhoto(id, direction) {
+      const p = products.find(item => item.id === id);
+      if (!p || p.photos.length < 2) return;
+      const current = photoIndexes[id] || 0;
+      showPhoto(id, (current + direction + p.photos.length) % p.photos.length);
+    }
 
-<script>
-  let carrito = [];
-
-  function agregar(nombre, precio, categoria, btn) {
-
-  btn.classList.add('activo');
-  setTimeout(() => btn.classList.remove('activo'), 500);
-
-  const btnCarrito = document.querySelector('nav button');
-  btnCarrito.classList.add('shake');
-  setTimeout(() => btnCarrito.classList.remove('shake'), 600);
-
-  carrito.push({ nombre, precio, categoria });
-  actualizar();
-  mostrarToast();
-}
-
-  function eliminar(i){carrito.splice(i,1);actualizar();}
-  function verCarrito(){document.getElementById('modal').style.display='block';}
-  function cerrarCarrito(){document.getElementById('modal').style.display='none';}
-
- function actualizar(){
-  let lista = document.getElementById('lista');
-  let total = 0;
-  lista.innerHTML = '';
-
-  carrito.forEach((p,i)=>{
-    total += p.precio;
-    lista.innerHTML += `
-      <div class="item">
-        <span>${p.nombre} - ${p.categoria} </span>
-        <span>$${p.precio}</span>
-        <button onclick="eliminar(${i})">❌</button>
-      </div>`;
-  });
-
-  document.getElementById('total').textContent = total;
-
-  // 🔔 ACTUALIZAR CONTADOR
-  document.getElementById('contador-carrito').textContent = carrito.length;
-}
-
- function enviarWhatsApp(){
-  let mensaje = 'Hola, quiero realizar este pedido:%0A';
-  let total = 0;
-
-  carrito.forEach(p => {
-    mensaje += `- ${p.nombre} (${p.categoria}) $${p.precio}%0A`;
-    total += p.precio;
-  });
-
-  mensaje += `%0ATotal: $${total}%0A`;
-  mensaje += `Pago por transferencia%0AAlias: AMBOS.SUSU`;
-
-  window.open(
-    `https://wa.me/5491158825695?text=${mensaje}`,
-    '_blank'
-  );
-}
-
-  function toggleProductos(id, btn){
-    const cont = document.getElementById(id);
-    const ocultos = cont.querySelectorAll('.producto-oculto');
-    const visible = btn.getAttribute('data-visible') === 'true';
-
-    ocultos.forEach(card => {
-      card.style.display = visible ? 'none' : 'block';
-    });
-
-    btn.innerHTML = visible ? '▾ Ver más productos' : '▴ Ocultar productos';
-    btn.setAttribute('data-visible', !visible);
-  }
-
-  // Mostrar solo 3 productos al inicio
-  document.addEventListener('DOMContentLoaded', ()=>{
-    ['productos-mujer','productos-hombre'].forEach(id=>{
-      const cont=document.getElementById(id);
-      if(!cont) return;
-      const cards=cont.querySelectorAll('.card');
-      cards.forEach((c,i)=>{
-        if(i>=3) c.classList.add('producto-oculto');
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      if (!p || p.status === "agotado") return;
+      if (cart.some(item => item.id === id)) {
+        showToast("Ese producto ya está en tu pedido");
+        return;
+      }
+      cart.push(p);
+      updateCart();
+      showToast("Producto agregado a tu pedido");
+    }
+    function removeFromCart(id) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index !== -1) cart.splice(index, 1);
+      updateCart();
+    }
+    function updateCart() {
+      document.getElementById("cart-count").textContent = cart.length;
+      document.getElementById("cart-list").innerHTML = cart.length
+        ? cart.map(p => `<div class="cart-row"><span>${p.name} · ${p.brand} · Talle ${p.size}</span><span>${money(p.price)} <button type="button" aria-label="Quitar ${p.name}" onclick="removeFromCart('${p.id}')">Quitar</button></span></div>`).join("")
+        : '<p class="cart-help">Todavía no agregaste productos. Explorá el catálogo para elegir tus uniformes.</p>';
+      document.getElementById("cart-total").textContent = money(cart.reduce((sum, p) => sum + p.price, 0));
+    }
+    function openCart() {
+      document.getElementById("cart-modal").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("cart-modal").classList.remove("open");
+    }
+    function sendWhatsApp() {
+      if (!cart.length) {
+        showToast("Primero agregá un producto a tu pedido");
+        return;
+      }
+      const lines = cart.map(p => `• ${p.name} - ${p.brand} - Talle ${p.size} - ${money(p.price)}`);
+      const message = [
+        "¡Hola! Quisiera consultar la disponibilidad de estos uniformes:",
+        ...lines,
+        "",
+        `Total estimado: ${money(cart.reduce((sum, p) => sum + p.price, 0))}`,
+        "",
+        "¿Me confirman si siguen disponibles? ¡Gracias!"
+      ].join("\n");
+      window.open(`https://wa.me/5491158825695?text=${encodeURIComponent(message)}`, "_blank");
+    }
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === button));
+        renderProducts();
       });
     });
-  });
 
-  function mostrarToast(){
-  const toast = document.getElementById('toast');
-  toast.classList.add('mostrar');
-
-  setTimeout(() => {
-    toast.classList.remove('mostrar');
-  }, 2000);
-}
-
-</script>
-<!-- MENSAJE PRODUCTO AGREGADO -->
-<div id="toast" class="toast">
-  ✔ Producto agregado al carrito
-</div>
-
+    renderProducts();
+    updateCart();
+  </script>
 </body>
 </html>
 
