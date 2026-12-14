@@ -84,6 +84,14 @@
     .add-button { width: 100%; padding: 12px 16px; background: var(--wine); color: white; font-weight: 600; }
     .add-button:hover:not(:disabled) { background: #8a2a4b; }
     .add-button:disabled { background: #c9c1bd; cursor: not-allowed; }
+    .lightbox { display:none; position:fixed; inset:0; z-index:80; background:rgba(18,20,23,.94); padding:24px; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:min(92vw,1100px); max-height:88vh; object-fit:contain; border-radius:10px; cursor:zoom-in; transition:transform .2s ease; }
+    .lightbox img.zoomed { transform:scale(1.65); cursor:zoom-out; }
+    .lightbox-close, .lightbox-arrow { position:absolute; border:0; color:white; background:rgba(255,255,255,.16); border-radius:50%; cursor:pointer; display:grid; place-items:center; }
+    .lightbox-close { top:18px; right:20px; width:42px; height:42px; font-size:1.6rem; }
+    .lightbox-arrow { top:50%; transform:translateY(-50%); width:44px; height:44px; font-size:1.8rem; }
+    .lightbox-prev { left:18px; } .lightbox-next { right:18px; }
     .empty-state { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 36px; background: white; border-radius: 20px; }
     .about { background: #efe2df; }
     .about .inner { max-width: 850px; margin: auto; text-align: center; }
@@ -138,7 +146,7 @@
       <nav aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#catalogo">Catálogo</a>
-        <a href="#nosotros">Nosotros</a>
+        <a href="#presentacion">Nosotros</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <button class="cart-button" type="button" onclick="openCart()">Mi pedido (<span id="cart-count">0</span>)</button>
@@ -150,7 +158,7 @@
       <div>
         <span class="eyebrow">Tu estilo también trabaja contigo</span>
         <h1>Elegancia<br><em>bajo la bata.</em></h1>
-        <p class="hero-copy">Descubrí uniformes médicos importados, con diferentes marcas, diseños y detalles pensados para acompañarte en tu día a día.</p>
+        <p class="hero-copy">En AMBOS SUSU creemos que un uniforme también puede reflejar tu estilo y personalidad. Descubrí una selección de uniformes médicos importados desde Estados Unidos, con diferentes marcas, diseños y detalles pensados para acompañarte en tu día a día.</p>
         <a class="primary-button" href="#catalogo">Explorar colección</a>
       </div>
       <div class="hero-visual" aria-label="Detalles de la colección">
@@ -161,13 +169,7 @@
       </div>
     </section>
 
-    <section class="intro-band">
-      <div class="inner">
-        <span class="eyebrow">Bienvenidos a AMBOS SUSU</span>
-        <h2>Uniformes que reflejan tu estilo</h2>
-        <p>En AMBOS SUSU creemos que un uniforme también puede reflejar tu estilo y personalidad. Descubrí una selección de uniformes médicos importados desde Estados Unidos, con diferentes marcas, diseños y detalles pensados para acompañarte en tu día a día. Comodidad, estilo y personalidad en cada prenda.</p>
-      </div>
-    </section>
+
 
     <section class="section" id="catalogo">
       <div class="section-heading">
@@ -183,7 +185,9 @@
       <div class="products" id="products"></div>
     </section>
 
-    <section class="section about" id="nosotros">
+
+
+    <section class="section about" id="presentacion">
       <div class="inner">
         <span class="eyebrow">Nuestra esencia</span>
         <h2>Elegancia bajo la bata</h2>
@@ -215,6 +219,12 @@
       <p class="cart-help">Tu pedido es una consulta de disponibilidad, no una compra confirmada. Verificaremos que los modelos y talles sigan disponibles por WhatsApp.</p>
       <button class="whatsapp-button" type="button" onclick="sendWhatsApp()">Consultar disponibilidad por WhatsApp</button>
     </div>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Cerrar fotografía" onclick="closeLightbox()">×</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Foto anterior" onclick="lightboxStep(-1)">‹</button>
+    <img id="lightbox-image" src="" alt="Fotografía ampliada" onclick="this.classList.toggle('zoomed')">
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="Foto siguiente" onclick="lightboxStep(1)">›</button>
   </div>
   <div class="toast" id="toast">Producto agregado a tu pedido</div>
 
@@ -264,10 +274,10 @@
         return `
           <article class="product-card">
             <div class="gallery" data-gallery="${p.id}">
-              <img class="gallery-main" id="photo-${p.id}" src="${p.photos[0]}" alt="${p.name} - ${p.brand}" onclick="nextPhoto('${p.id}', 1)">
+              <img class="gallery-main" id="photo-${p.id}" src="${p.photos[0]}" alt="${p.name} - ${p.brand}" onclick="openLightbox('${p.id}')">
               ${p.photos.length > 1 ? `
                 <button class="gallery-arrow prev" type="button" aria-label="Foto anterior" onclick="nextPhoto('${p.id}', -1)">‹</button>
-                <button class="gallery-arrow next" type="button" aria-label="Foto siguiente" onclick="nextPhoto('${p.id}', 1)">›</button>
+                <button class="gallery-arrow next" type="button" aria-label="Foto siguiente" onclick="openLightbox('${p.id}')">›</button>
                 <div class="gallery-dots" id="dots-${p.id}">${dots}</div>` : ""}
             </div>
             <div class="product-info">
@@ -302,6 +312,40 @@
       const current = photoIndexes[id] || 0;
       showPhoto(id, (current + direction + p.photos.length) % p.photos.length);
     }
+
+    let lightboxProductId = null;
+    function openLightbox(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      lightboxProductId = id;
+      const index = photoIndexes[id] || 0;
+      const image = document.getElementById("lightbox-image");
+      image.src = p.photos[index];
+      image.alt = `${p.name} - ${p.brand}`;
+      image.classList.remove("zoomed");
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightbox-image").classList.remove("zoomed");
+    }
+    function lightboxStep(direction) {
+      if (!lightboxProductId) return;
+      nextPhoto(lightboxProductId, direction);
+      const p = products.find(item => item.id === lightboxProductId);
+      const index = photoIndexes[lightboxProductId] || 0;
+      const image = document.getElementById("lightbox-image");
+      image.src = p.photos[index];
+      image.alt = `${p.name} - ${p.brand}`;
+      image.classList.remove("zoomed");
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closeLightbox(); closeCart(); }
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (event.key === "ArrowRight") lightboxStep(1);
+        if (event.key === "ArrowLeft") lightboxStep(-1);
+      }
+    });
 
     function addToCart(id) {
       const p = products.find(item => item.id === id);
