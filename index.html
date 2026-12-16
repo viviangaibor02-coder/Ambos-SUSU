@@ -162,13 +162,20 @@
       nav { font-size: .72rem; }
     }
     @media (max-width: 768px) {
-  header {
+ header {
     transition: transform 0.3s ease;
     will-change: transform;
-  }
-  header.header-oculto {
-    transform: translateY(-100%);
-  }
+}
+@media (max-width: 768px) {
+    header.header-oculto .brand {
+        transform: translateY(-150%);
+        opacity: 0;
+        pointer-events: none;
+    }
+    .brand {
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+}
 }
   </style>
 </head>
@@ -444,32 +451,28 @@
         renderProducts();
       });
     });
-
     renderProducts();
     updateCart();
     // Menú móvil: se oculta al bajar y aparece al subir
 (() => {
-  const header = document.querySelector("header");
-  if (!header) return;
-
-  let ultimaPosicion = window.scrollY;
-
-  window.addEventListener("scroll", () => {
+ const brand = document.querySelector(".brand");
+if (!brand) return;
+let ultimaPosicion = window.scrollY;
+window.addEventListener("scroll", () => {
     if (window.innerWidth > 768) {
-      header.classList.remove("header-oculto");
-      return;
+        brand.classList.remove("brand-oculto");
+        return;
     }
     const posicionActual = window.scrollY;
     const diferencia = posicionActual - ultimaPosicion;
 
     if (posicionActual < 80 || diferencia < -5) {
-      header.classList.remove("header-oculto");
+        brand.classList.remove("brand-oculto");
     } else if (diferencia > 5) {
-      header.classList.add("header-oculto");
+        brand.classList.add("brand-oculto");
     }
     ultimaPosicion = posicionActual;
-  }, { passive: true });
-})();
+}, { passive: true });
   </script>
 </body>
 </html>
