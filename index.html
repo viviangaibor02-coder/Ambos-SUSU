@@ -161,6 +161,15 @@
       .nav-wrap { padding-left: 11px; padding-right: 11px; }
       nav { font-size: .72rem; }
     }
+    @media (max-width: 768px) {
+  header {
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+  header.header-oculto {
+    transform: translateY(-100%);
+  }
+}
   </style>
 </head>
 <body>
@@ -438,6 +447,29 @@
 
     renderProducts();
     updateCart();
+    // Menú móvil: se oculta al bajar y aparece al subir
+(() => {
+  const header = document.querySelector("header");
+  if (!header) return;
+
+  let ultimaPosicion = window.scrollY;
+
+  window.addEventListener("scroll", () => {
+    if (window.innerWidth > 768) {
+      header.classList.remove("header-oculto");
+      return;
+    }
+    const posicionActual = window.scrollY;
+    const diferencia = posicionActual - ultimaPosicion;
+
+    if (posicionActual < 80 || diferencia < -5) {
+      header.classList.remove("header-oculto");
+    } else if (diferencia > 5) {
+      header.classList.add("header-oculto");
+    }
+    ultimaPosicion = posicionActual;
+  }, { passive: true });
+})();
   </script>
 </body>
 </html>
